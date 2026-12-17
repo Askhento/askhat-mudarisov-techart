@@ -1,0 +1,38 @@
+import Image from "@11ty/eleventy-img";
+
+async function imageShortcode(src, alt, sizes) {
+    let metadata = await Image(`./src${src}`, {
+        widths: [300, 800, null],
+        formats: ["avif", "jpeg", "gif", "svg"],
+        svgShortCircuit: true,
+        sharpOptions: { animated: true },
+        urlPath: "/images/",
+        outputDir: "./public/images/",
+    });
+
+    let imageAttributes = {
+        alt,
+        sizes,
+        loading: "lazy",
+        decoding: "async",
+    };
+
+    return Image.generateHTML(metadata, imageAttributes);
+}
+
+export default async function (eleventyConfig) {
+    eleventyConfig.setInputDirectory("src");
+    eleventyConfig.setOutputDirectory("public");
+
+    // eleventyConfig.addNunjucksAsyncShortcode("EleventyImage", imageShortcode);
+
+    eleventyConfig.addPassthroughCopy("./src/css/");
+    eleventyConfig.addWatchTarget("./src/css/");
+    eleventyConfig.addPassthroughCopy("./src/images/");
+    eleventyConfig.addPassthroughCopy({ "./src/favicons": "/" });
+
+    eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+
+    // Configure Eleventy
+    return eleventyConfig;
+}
