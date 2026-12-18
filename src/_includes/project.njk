@@ -7,7 +7,7 @@ layout: "base.njk"
     <div class="project__image-wrapper">
         {# {% EleventyImage image, imageAlt, "(min-width: 30em) 50vw, 100vw" %} #}
 
-        <img class="project__image" src="{{ image }}" alt="{{ imageAlt }}" />
+        <img class="project__image" src="{{ image | url }}" alt="{{ imageAlt }}" />
     </div>
     <div class="project__content prose">
         {{ content | safe }}
