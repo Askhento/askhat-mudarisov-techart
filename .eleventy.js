@@ -1,4 +1,5 @@
 import Image from "@11ty/eleventy-img";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
 async function imageShortcode(src, alt, sizes) {
     let metadata = await Image(`./src${src}`, {
@@ -32,6 +33,8 @@ export default async function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ "./src/favicons": "/" });
 
     eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+
+    eleventyConfig.addPlugin(syntaxHighlight);
 
     // Configure Eleventy
     return eleventyConfig;

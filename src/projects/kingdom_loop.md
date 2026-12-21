@@ -13,18 +13,123 @@ siteUrl: "#"
 repoUrl: "#"
 ---
 
-### Problem Solved
+### Intro
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tincidunt tortor aliquam nulla facilisi. Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque sit. Condimentum lacinia quis vel eros donec ac odio tempor orci.
+I was employed as a Unity Technical Artist on the Kingdom Loop project. 
+All feature requests came from the Art Director, who asked for a few new 
+features to improve the game's visuals for release.
 
-### Technologies Used
+Constraints:
 
-Scelerisque eleifend donec pretium vulputate sapien nec sagittis aliquam. Diam sit amet nisl suscipit adipiscing bibendum est ultricies. Consequat ac felis donec et odio pellentesque diam volutpat commodo.
+- No gameplay-related tasks.
+- A very tight timeline of two months.
+- No new assets could be added.
 
-### Challenges Faced
+### Outline 
 
-Eget mauris pharetra et ultrices. Molestie nunc non blandit massa enim nec. Ut tortor pretium viverra suspendisse potenti nullam ac tortor vitae. Nulla at volutpat diam ut venenatis. Volutpat ac tincidunt vitae semper quis lectus nulla at.
+As more stylized look specific models required an outline.
 
-### Lessons Learned
+#### Technical inputs
 
-Non blandit massa enim nec. Tempor commodo ullamcorper a lacus vestibulum sed. Et netus et malesuada fames ac turpis egestas integer eget. In ante metus dictum at tempor commodo. Eu scelerisque felis imperdiet proin fermentum leo.
+- only black color, no transparency
+- fixed line width on the screen
+- cheap
+- can be added for any model in the game
+- camera can zoom
+
+#### Research
+
+According to inputs I decided to use method with rendering a model second time
+with different shader. It will color mesh to flat black color and grow mesh in 
+normal direction. All calculation will be done in clip space to have consistent
+width in pixels.
+
+#### Mater Material for easy adjustments  
+
+All outline rendering uses the same material so the only thing needed is to
+add secondary material to MeshRenderer.
+If for some reason any object will require different color, width, etc. 
+then all we need is to make a child material.
+
+![alt text]({{'/images/kingdom_loop/kingloop_outline_mm.png' | url}})
+
+#### Fixing issues
+
+First tests showed some expected issues.
+
+I need smooth normals, but I cannot change the look of shading. So the only option
+is to add secondary normals.
+
+![alt text]({{'/images/kingdom_loop/kingloop_outline_compare.png' | url}})
+
+#### Decide to make a Editor tool
+
+Due to timeline I need a quick solution without reimporting all models to external
+DCC tool like Blender. Even if I wrote a script and batch process all the assets,
+the solution will be suboptimal. 
+
+Much better is to make a small script which can bring new normal per asset it it has
+issues. The best candidate is Unity Editortool + labels.
+I used **Burst** compiled mutithreaded code so it will go through multiple assets
+with a breeze!
+
+Any artist can find an assets with problematic normals and then apply tool via
+context menu : 
+
+![alt text]({{'/images/kingdom_loop/kingloop_outline_context_menu.png' | url}})
+
+#### Final boss
+
+It turned out that game have a battle stage where perspective camera used for 
+reasons known only to art department and will **NOT** change. So I had to go
+through my shader and a quick hack to branch on different camera
+
+```hlsl
+offset *= IsPerspectiveProjection() ? positionHCS.w * _WidthNear : outlineWidthOrtho;
+```
+
+And now outline works as expected in any camera. The branching is not a problem 
+due to coherent nature of this predicate. Later I've added separate parameters for 
+width of outline for perspective in order to have indpendent adjustments.
+
+![alt text]({{'/images/kingdom_loop/kingloop_outline_perspective_fix.png' | url}})
+
+
+--- 
+
+### Height Fog
+
+The whole map is a big squre filled with tiles of different kinds. Then outside they
+had mountain tiles as decoration. My task was to make a some kind of fog to make transition
+less abrupt.
+
+#### Requirements
+
+- 
+
+mesh solution
+refine with noise  
+add motion ?
+fix for camera 
+
+### URP hacks
+request
+found solution 
+added documentation
+
+### AO ?
+request
+reseacrch
+
+### Water 
+initial art 
+restriction on new assets
+inital version
+refine
+fix issues
+add night version
+
+## PSD LUT
+art direct
+exact match 
+script for photoshop
