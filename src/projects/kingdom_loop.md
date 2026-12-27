@@ -17,7 +17,7 @@ repoUrl: "#"
 
 I was employed as a Unity Technical Artist on the Kingdom Loop project. 
 All feature requests came from the Art Director, who asked for a few new 
-features to improve the game's visuals for release.
+features to improve the games visuals for release.
 
 Constraints:
 
@@ -51,7 +51,7 @@ add secondary material to MeshRenderer.
 If for some reason any object will require different color, width, etc. 
 then all we need is to make a child material.
 
-![alt text]({{'/images/kingdom_loop/kingloop_outline_mm.png' | url}})
+![alt text](/images/kingdom_loop/kingloop_outline_mm.png)
 
 #### Fixing issues
 
@@ -60,7 +60,7 @@ First tests showed some expected issues.
 I need smooth normals, but I cannot change the look of shading. So the only option
 is to add secondary normals.
 
-![alt text]({{'/images/kingdom_loop/kingloop_outline_compare.png' | url}})
+![alt text](/images/kingdom_loop/kingloop_outline_compare.png)
 
 #### Decide to make a Editor tool
 
@@ -76,7 +76,7 @@ with a breeze!
 Any artist can find an assets with problematic normals and then apply tool via
 context menu : 
 
-![alt text]({{'/images/kingdom_loop/kingloop_outline_context_menu.png' | url}})
+![alt text](/images/kingdom_loop/kingloop_outline_context_menu.png)
 
 #### Final boss
 
@@ -89,10 +89,10 @@ offset *= IsPerspectiveProjection() ? positionHCS.w * _WidthNear : outlineWidthO
 ```
 
 And now outline works as expected in any camera. The branching is not a problem 
-due to coherent nature of this predicate. Later I've added separate parameters for 
+due to coherent nature of this predicate. Later Ive added separate parameters for 
 width of outline for perspective in order to have indpendent adjustments.
 
-![alt text]({{'/images/kingdom_loop/kingloop_outline_perspective_fix.png' | url}})
+![alt text](/images/kingdom_loop/kingloop_outline_perspective_fix.png)
 
 
 --- 

@@ -1,5 +1,6 @@
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 
 // async function imageShortcode(src, alt, sizes) {
 //     let metadata = await Image(`./src${src}`, {
@@ -25,8 +26,6 @@ export default async function (eleventyConfig) {
     eleventyConfig.setInputDirectory("src");
     eleventyConfig.setOutputDirectory("public");
 
-    // eleventyConfig.addNunjucksAsyncShortcode("EleventyImage", imageShortcode);
-
     eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
         formats: ["svg", "webp", "jpeg"],
         svgShortCircuit: true,
@@ -36,6 +35,8 @@ export default async function (eleventyConfig) {
             imgAttributes: { loading: "lazy", decoding: "async" },
         },
     });
+
+    eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
 
     eleventyConfig.addPassthroughCopy("./src/css/");
     eleventyConfig.addWatchTarget("./src/css/");
