@@ -1,25 +1,25 @@
-import Image from "@11ty/eleventy-img";
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
-async function imageShortcode(src, alt, sizes) {
-    let metadata = await Image(`./src${src}`, {
-        widths: [300, 800, null],
-        formats: ["avif", "jpeg", "gif", "svg"],
-        svgShortCircuit: true,
-        sharpOptions: { animated: true },
-        urlPath: "/images/",
-        outputDir: "./public/images/",
-    });
+// async function imageShortcode(src, alt, sizes) {
+//     let metadata = await Image(`./src${src}`, {
+//         widths: ["auto"],
+//         formats: ["avif", "jpeg", "gif", "svg"],
+//         svgShortCircuit: true,
+//         sharpOptions: { animated: true },
+//         urlPath: "/images/",
+//         outputDir: "./public/images/",
+//     });
 
-    let imageAttributes = {
-        alt,
-        sizes,
-        loading: "lazy",
-        decoding: "async",
-    };
+//     let imageAttributes = {
+//         alt,
+//         sizes,
+//         loading: "lazy",
+//         decoding: "async",
+//     };
 
-    return Image.generateHTML(metadata, imageAttributes);
-}
+//     return Image.generateHTML(metadata, imageAttributes);
+// }
 
 export default async function (eleventyConfig) {
     eleventyConfig.setInputDirectory("src");
@@ -27,9 +27,19 @@ export default async function (eleventyConfig) {
 
     // eleventyConfig.addNunjucksAsyncShortcode("EleventyImage", imageShortcode);
 
+    eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+        formats: ["svg", "webp", "jpeg"],
+        svgShortCircuit: true,
+        widths: ["auto"],
+        sharpOptions: { animated: true },
+        htmlOptions: {
+            imgAttributes: { loading: "lazy", decoding: "async" },
+        },
+    });
+
     eleventyConfig.addPassthroughCopy("./src/css/");
     eleventyConfig.addWatchTarget("./src/css/");
-    eleventyConfig.addPassthroughCopy("./src/images/");
+    // eleventyConfig.addPassthroughCopy("./src/images/");
     eleventyConfig.addPassthroughCopy({ "./src/favicons": "/" });
 
     eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
