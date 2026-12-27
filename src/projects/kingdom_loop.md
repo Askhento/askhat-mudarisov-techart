@@ -92,8 +92,6 @@ And now outline works as expected in any camera. The branching is not a problem
 due to coherent nature of this predicate. Later Ive added separate parameters for 
 width of outline for perspective in order to have indpendent adjustments.
 
-![alt text](/images/kingdom_loop/kingloop_outline_perspective_fix.png)
-
 
 --- 
 
