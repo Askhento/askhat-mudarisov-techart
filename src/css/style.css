@@ -402,7 +402,11 @@ a {
     width: 100%;
     height: auto;
     margin-bottom: 2rem;
-    border-radius: 0.25rem;
+    border-radius: 0.5rem;
+}
+
+.project__image-rounded {
+    border-radius: 0.5rem;
 }
 
 /* Prose Styles */

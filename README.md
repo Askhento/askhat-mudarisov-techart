@@ -8,7 +8,10 @@
 - [x] use webp??
 - [x] contact should be a button
 - [x] make small images
-- [ ] add favicon
+- [x] add favicon
 - [ ] add button to move to top
 - [ ] dark color pallette and syntax hightlight as well
 - [ ] make contact fixed to screen on right side centered 
+- [ ] move to base domain of Gh
+- [ ] find good balance for image compression 
+- [x] add rounded edges for image inside project
